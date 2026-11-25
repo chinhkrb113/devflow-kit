@@ -2,7 +2,28 @@
 
 ## Invoke from the skill directory
 
-Resolve this skill's directory from the SKILL.md you loaded. The helper is its `scripts/re_index.py`, not the consuming project's `scripts/` directory. Run from the skill directory or substitute the resolved absolute script path below. Use Python 3.9 or newer; `python3` is a common alternative to `python`.
+Resolve the skill directory from the SKILL.md you loaded. Run these commands from that directory or use the absolute script paths. Both helpers support Python 3.9 or newer.
+
+## Supplemental Awesome-REA lookup
+
+```bash
+python scripts/awesome_rea.py Dembrandt
+python scripts/awesome_rea.py design tokens --papers --limit 5 --json
+python scripts/awesome_rea.py Dembrandt --include-candidates --json
+python scripts/awesome_rea.py Dembrandt --offline
+```
+
+The adapter searches names, descriptions, categories, kinds, targets and topics. All query terms must match. By default it reads only the source-reviewed resources export, which includes case studies. Add `--papers` to search source-reviewed papers alongside resources. When a resource and a paper share a URL, the result includes evidence from both records and the paper's scope and runtime status. In JSON, `source_records` lists their individual review dates and evidence links.
+
+Use `--include-candidates` when the reviewed shortlist is too short. After successful reviewed searches, the adapter fills remaining places up to `--limit` with unreviewed candidates. A followed-source lead can match its upstream `class` or `kind_hint`, such as `game` or `case-study`. Candidates without a display name use their URL. An empty `evidence_urls` list means the publisher supplied no evidence link for that candidate. Each URL appears once.
+
+Use `--json` to retain the dataset version, publication timestamp, SHA-256 and cache mode, plus per-result evidence links, review or observation date, and any published requirements, source availability or scope limitations. A source review means the catalog checked the description against primary material. The publisher's `runtime_tested` field can be absent (reported as `null`). DevFlow performs a metadata lookup. Cite the primary evidence before recommending a result. [Awesome-REA API](https://awesomerea.org/api/)
+
+The first lookup for each export needs network access. The adapter checks the export against the publisher's manifest before replacing its cache under `~/.cache/awesome-rea/`. Use `--cache-dir PATH` to select another directory. A valid cache is reused for 24 hours. A failed refresh can use a validated older copy, labeled `stale-cache`. With `--offline`, the adapter reads only the selected cache. The two catalog helpers have independent caches.
+
+Exit 0 means every dataset needed for this query was searched, including when there are zero matches. Exit 1 identifies a data or retrieval failure. JSON retains any available results and lists the failed datasets under `errors`. Exit 2 indicates invalid arguments.
+
+## Main project index
 
 ```bash
 python scripts/re_index.py search tuya local --limit 5
@@ -22,7 +43,7 @@ git -C ~/.cache/awesome-reverse-engineered/clones/tinytuya rev-parse HEAD
 
 Without `--dest` the clone goes to `~/.cache/awesome-reverse-engineered/clones/<name>`, outside the project, so a harness does not load the clone's CLAUDE.md, AGENTS.md or skills as project instructions. Pass a `--dest` inside the project only when the user asks to vendor the code there. Resolve a relative destination against the current working directory and state it in the plan. The clone helper takes the default branch tip, not a pinned revision. If a revision was selected, use an explicit Git checkout/fetch procedure that obtains it and verify HEAD before execution. Do not assume a shallow clone contains an older tag or commit.
 
-## Data and authentication
+### Main index data and authentication
 
 - `RE_INDEX_DATA` selects and validates a local entries.json. An invalid override fails instead of silently selecting different data. Otherwise a valid disk cache is used for 24 hours. An expired or corrupt cache triggers a refresh; only valid UTF-8 JSON with the required entry fields replaces it, using an atomic file replacement. Failed downloads leave a valid old cache intact, with a stale-data warning.
 - DevFlow Kit includes no catalog snapshot in either its source checkout or packaged installations. Without a usable cache, the first lookup requires network access or `RE_INDEX_DATA` pointing to a valid local entries.json. Offline catalog searches can use that explicit local file or an existing valid cache; an expired cache remains usable after a failed refresh. README retrieval still requires network access.
@@ -30,7 +51,7 @@ Without `--dest` the clone goes to `~/.cache/awesome-reverse-engineered/clones/<
 - Cache mtime indicates download time, not when each project's metadata was verified. Report unknown freshness honestly.
 - README requests use `GITHUB_TOKEN` when set, otherwise try `gh auth token`. This is GitHub authentication, not authorization to give credentials to a candidate tool. Do not print token values. Public README reading can use another unauthenticated route if needed.
 
-## Known limits and recovery
+### Main index limits and recovery
 
 | Exit code | Meaning |
 |---|---|

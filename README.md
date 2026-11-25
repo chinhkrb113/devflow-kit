@@ -173,7 +173,7 @@ devflow-kit/
 - [Installation, upgrades and rollback](plugin/INSTALL.md)
 - [Vietnamese getting-started guide](plugin/BAT-DAU.md)
 - [System workflow](plugin/skills/devflow/references/system-workflow.md)
-- [Usage and reference lookup](plugin/skills/devflow/references/usage.md)
+- [Reference lookup commands](plugin/skills/devflow/references/usage.md) for the main project index and Awesome-REA's source-reviewed tools, case studies and papers.
 - [UI acceptance checks](plugin/skills/devflow/references/ui-acceptance.md)
 - [Diagram source files and rendering](docs/diagrams/README.md)
 - [Release notes](plugin/RELEASE-NOTES.md)

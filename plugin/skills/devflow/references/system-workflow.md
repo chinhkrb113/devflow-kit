@@ -10,7 +10,7 @@ Resolve decisions that affect product behavior with the owner; do useful indepen
 
 ## 2. Find and compare reference systems
 
-Search from requirements, not only a product name. Consider official APIs/SDKs, maintained open-source products, licensed components and permitted product demos. Use the index helper for relevant reverse-engineered components, with [usage and failure handling](usage.md); it does not search all possible systems. Search the web or connected sources when available and needed, recording actual links and retrieval dates. If unavailable, use supplied/local evidence, mark coverage limited and do not invent a shortlist.
+Search by requirement as well as product name. Consider official APIs/SDKs, maintained open-source products, licensed components and permitted product demos. Use the main index for relevant components and Awesome-REA for additional source-reviewed tools, case studies and papers. Follow each result to its primary evidence when comparing references. See [catalog commands](usage.md). Search the web or connected sources when needed, recording actual links and retrieval dates. If unavailable, use supplied/local evidence and mark coverage limited.
 
 Compare a small useful shortlist against must-have requirements, platform, integration effort, operating cost, maintenance, license and data constraints. Separate documented claims from observed behavior. Record the choice to reuse, customize, integrate, independently build, or combine approaches, with rejected alternatives and material unknowns. Stars are not fit or reliability evidence. An official SDK solving one feature does not end the full project.
 

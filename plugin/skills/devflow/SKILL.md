@@ -5,7 +5,7 @@ description: Use when planning or building software from reference systems, repr
 
 # DevFlow Kit — Development lifecycle
 
-Search the [awesome-reverse-engineered index](https://github.com/alexgaoth/awesome-reverse-engineered) of 17,000+ projects. An index entry is a lead, not proof that a tool is safe, licensed for the intended use, or working.
+Use the [awesome-reverse-engineered index](https://github.com/alexgaoth/awesome-reverse-engineered) for project discovery. For additional tools, case studies and papers, search [Awesome-REA](https://github.com/reacher-z/Awesome-REA) through its separate adapter. Prefer source-reviewed entries and cite their primary evidence. Check suitability, license and runtime behavior before relying on a project.
 
 ## Choose the scope
 
@@ -15,7 +15,7 @@ Use the user's requested outcome and existing decisions. Ask only for missing in
 - **Develop a system using reference products:** read [system workflow](references/system-workflow.md) and use [artifact records](references/artifacts.md) as needed. This covers requirements, reference discovery, documentation, interactive mock UI, optional reverse analysis, construction and acceptance.
 - **Continue an existing project:** inspect its artifacts, decisions, code and test evidence; resume at the earliest unresolved dependency. Do not restart discovery or overwrite completed work just to follow a sequence.
 
-The catalog is one source for tools, not an exhaustive catalog of reference products. Consider official documentation, permitted demos, existing project material and other relevant sources. When an official API/SDK meets an integration need, prefer it and end that reverse-tool search; **continue the enclosing product workflow**.
+Consider official documentation, permitted demos and existing project material alongside catalog results. When an official API/SDK meets an integration need, prefer it and end that reverse-tool search; **continue the enclosing product workflow**.
 
 ## System path
 
