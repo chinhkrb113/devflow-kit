@@ -10,6 +10,8 @@ Turn established system facts and design decisions into clear technical visuals.
 
 ## Work from the actual system
 
+PlantUML imports, PDF export and the geometry checker are available under `scripts/`. The optional MCP server uses standard input and output. Filing an upstream issue with the reporting helper requires the user's request to submit it.
+
 - Read the relevant code, specification or supplied source. Distinguish observed current state from proposed changes and unresolved assumptions. Never invent a component, dependency or data flow to fill a layout.
 - Preserve approved requirements and architecture. Drawing is not authorization to implement or deploy. A focused diagram edit does not restart discovery or UI design.
 - Choose the smallest useful visual: architecture for components and boundaries; process for stages; sequence for interactions; ER for data relationships. Use a paragraph/table when it communicates more clearly. Larger diagrams should split into linked overview/detail views.

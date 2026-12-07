@@ -21,5 +21,3 @@ October 30, 2026, automatic-workflow correction: Uizze delegates reference disco
 October 30, 2026, discovery follow-up: document optional app/component/screen/flow filters and snapshot-bound search pagination over a bounded ranked candidate set. Component filters use actual screen annotations, not inferred visual similarity. Agents can read relevant Pack material and choose an explicitly requested Overdrive enhancement without a separate confirmation round; existing project authority and consequential-action permissions remain intact.
 
 Uizze-authored visual verification adds a local receipt and optional Node integrity helper. It checks saved artifacts, declared coverage and source hashes, not aesthetics or the truth of claimed inspection. No network, automatic execution, dependency installation, engine, hook or background service is introduced. Gather relevant evidence before generating a new UI target; preserve supplied approved targets and bounded verification.
-
-November 9, 2026, bundle fix: the verification helper compares real paths so it runs, instead of exiting 0 silently, when invoked through a symlinked or junctioned install.

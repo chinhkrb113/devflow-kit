@@ -133,6 +133,24 @@ class BundleTests(unittest.TestCase):
         matched = json.loads(self.search('SaaS dashboard', '--design-system', '--json'))
         self.assertIsNone(matched['design_system']['no_match_warning'])
 
+    def test_no_match_with_tokens_and_preview_leaves_output_directory_absent(self):
+        out = self.work / 'preview'
+        result = json.loads(self.search('zzzz qqqq', '--design-system', '--persist', '--preview',
+                                        '--tokens', 'dtcg', '--json', '--output-dir', out))
+        self.assertTrue(result['tokens'])
+        self.assertEqual(result['preview']['status'], 'skipped_no_match')
+        self.assertEqual(result['persistence']['status'], 'skipped_no_match')
+        self.assertFalse(out.exists())
+
+    @unittest.skipUnless(NODE, 'Node.js is needed for Taste runtime tests')
+    def test_taste_website_helper_resolves_packaged_library(self):
+        website = TASTE.parent / 'site'
+        output = self.run_tool([NODE, website / 'scripts/start.mjs', 'types', '--page', 'software'])
+        self.assertTrue(output.strip())
+        entry = (TASTE.parent / 'SKILL.md').read_text(encoding='utf-8')
+        self.assertIn('site/GUIDE.md', entry)
+        self.assertNotIn('hooks:', entry)
+
     @unittest.skipUnless(NODE, 'Node.js is needed for Uizze integrity tests')
     def test_uizze_evidence_integrity_and_native_boundary(self):
         # Synthetic fixture exercises the validator, not a claim of visual inspection.

@@ -85,7 +85,8 @@ def main():
             "r=unittest.TextTestRunner(verbosity=2).run(suite); "
             "sys.exit(0 if r.wasSuccessful() and not r.skipped else 1)"
         )
-        run('bundle-tests', [sys.executable, '-X', 'utf8', '-c', code, 'tests'], ROOT)
+        # The portable suite copies and verifies the complete asset library for each supported harness.
+        run('bundle-tests', [sys.executable, '-X', 'utf8', '-c', code, 'tests'], ROOT, timeout=600)
         run('catalog-helper-tests', [sys.executable, '-X', 'utf8', '-c', code,
                                    'skills/devflow/tests'], ROOT)
         # Upstream file-reader cases declare OS capability skips; report them,

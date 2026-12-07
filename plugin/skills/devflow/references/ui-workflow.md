@@ -37,6 +37,7 @@ python "<ui-root>/scripts/search.py" "appointment booking admin" --design-system
 node "<taste-root>/scripts/draw.mjs" --app --list kinds
 node "<taste-root>/scripts/draw.mjs" --app --kind <listed-kind> --brief "the agreed screen purpose" --keep palette,type --options 3
 node "<taste-root>/scripts/lint.mjs" "<project-ui-directory>" --app --json
+node "<taste-root>/site/scripts/start.mjs" deal --page software --trade saas --history .taste-skill/history.json
 ```
 
 Use the locally available interpreter command (`python3`, `python`, or its absolute path). To persist a UI/UX design system, add `--persist --output-dir "<private-project-design-directory>"`; to save a Taste draw, omit `--options` and supply `--out "<private-project-design-directory>/taste"`. Read the applicable helper usage before selecting options or styles. Taste normally keeps cross-project history under the user's home; for reproducible tests set `TASTE_SKILL_HISTORY` to a disposable file and use `--seed`. Never overwrite the user's design records to run a test.

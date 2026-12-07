@@ -1,5 +1,12 @@
 # 0.7.1 — Independent repository maintained by chinhkrb113
 
+## Unreleased — upstream refresh (2026-12-07)
+
+- Added Taste 2.5.1 website tooling alongside the v2 app workflow. Refreshed UI/UX Pro Max datasets, preview and design-token export.
+- Updated Diagram Design templates, imports, geometry checks and exports, Open Code Review's guides and optional PR helper, and Caveman licensing notices.
+- Restored Uizze's published checksums and modification notes. The source lock identifies the DevFlow verifier adjustment used by symlink and junction installations.
+- Recorded the current Git revisions in the source lock. The packaged Frontend Design and Ponytail files are identical across their old and new revisions.
+
 ## 0.9.0 — Code review and security audit (2026-11-10)
 
 - Added Open Code Review and Security Audit as components ten and eleven, with pinned source revisions, original licenses and explicit adaptations.

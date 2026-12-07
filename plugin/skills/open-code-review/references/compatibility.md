@@ -1,5 +1,7 @@
 # Open Code Review compatibility
 
+The provider-driven PR helper lives at `<skill-root>/scripts/review_pr.py`. It uses Python, Git, authenticated GitHub CLI and the external OCR provider. Resolve the path from the installed skill, including when reading the CLI reference under `references/`. Use it only in the authorized provider-driven mode. For host delegation, review the requested immutable revisions using delegate preview and rules.
+
 This component packages the two upstream skill guides behind one discoverable entry. It does not package the Go executable, model provider configuration, editor extensions, GitHub Actions, hooks or marketplace installers. Source is pinned in the bundle lock; the user's installed CLI can have a different version and must be checked separately.
 
 The inspected upstream README requires Git 2.41+. Use a compatible `ocr` release with `delegate preview --format json` and `delegate rule --format json`. Provider-driven review additionally needs the user's configured provider. Inspect `ocr --version` and relevant help output; do not run `ocr llm test` as a setup check because it contacts the provider. Prefer an existing executable or a specifically requested installation location/version over global changes.

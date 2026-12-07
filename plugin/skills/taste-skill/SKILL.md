@@ -1,16 +1,6 @@
 ---
 name: design-taste-frontend
-description: >-
-  tasteskill v2, the anti-slop frontend skill. Art direction for websites, distilled from a study of
-  247 curated gallery sites (One Page Love, Awwwards Sites of the Day). Deals researched directions
-  (idea, composition, type, palette, photographs, section blueprints) from a library, enforces a strict
-  no-slop house style with a real-browser inspector, and runs a look-and-fix loop on screenshots. Use
-  this whenever you build, design, redesign, restyle, polish or review a landing page, marketing site,
-  portfolio, product page, one-pager, hero or any public-facing web page, in any stack (HTML/CSS, React,
-  Next.js, Vue, Svelte, Astro, Tailwind) — also when the user says a page looks generic, templated,
-  "AI-made", sloppy, or asks to make it look designed, premium, award-level or less like every other
-  site. Also for app screens: dashboards, admin and analytics views, settings, inboxes and other screens
-  people work in, with their own run and rules.
+description: Art direction for public websites with tasteskill 2.5.1 and for dashboards, admin, settings and other app screens with the retained v2 app workflow. Use for scoped design, implementation and visual review in the project's existing stack.
 ---
 
 # Taste — scoped entry
@@ -23,11 +13,13 @@ Follow the policy's focused route: inspect the affected component and state, pre
 
 ## New screen in an existing system
 
-Reuse the accepted direction and components. Load relevant sections of [app-screen guidance](references/app-screens.md) for working interfaces or [site guidance](references/full-workflow.md) for public pages. A new screen does not require a new palette, typeface or draw.
+Reuse the accepted direction and components. Load relevant sections of [app-screen guidance](references/app-screens.md) for working interfaces or [website guidance](site/GUIDE.md) for public pages.
 
 ## New direction or authorized redesign
 
-Read [the full workflow](references/full-workflow.md). For dashboards, admin, tables, inboxes or settings, use [app screens](references/app-screens.md) and `--app`; for marketing pages use the site run. Reconcile candidates with one design record and the user's constraints. Use `--keep palette,type` when drawing around an existing identity. House preferences cannot override the shared policy.
+For a public website, read the [2.5.1 website workflow](site/GUIDE.md). In that guide, resolve `<skill>` to the bundled `site/` directory. Run its tools from the project directory. Use the finish gate explicitly when a browser review is in scope.
+
+For dashboards, admin, tables, inboxes or settings, use [app screens](references/app-screens.md) and the root `scripts/draw.mjs --app`. Use `--keep palette,type` for an existing identity. The [v2 workflow](references/full-workflow.md) and its original paths remain available to projects continuing a v2 direction.
 
 ## Review and tools
 

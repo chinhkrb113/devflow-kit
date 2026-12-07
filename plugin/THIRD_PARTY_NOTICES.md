@@ -6,18 +6,20 @@ DevFlow Kit includes a lifecycle router derived from the original reverse-engine
 
 | Component | Upstream | License | Included scope |
 |---|---|---|---|
-| frontend-design | [Anthropic skills](https://github.com/anthropics/skills/tree/ca45fc496a3436251f191354091d557da31c15b5/skills/frontend-design) | [Apache-2.0](skills/frontend-design/LICENSE.txt) | SKILL.md with bundle task-policy adaptation; license unchanged. |
-| ui-ux-pro-max | [NextLevelBuilder](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/713eef51b04efc98d6fa565323b495f7c9c89fd4/.claude/skills/ui-ux-pro-max) | [MIT](skills/ui-ux-pro-max/LICENSE), Copyright (c) 2024 NextLevelBuilder | Skill, Python runtime scripts, local datasets and references. Repository-dependent upstream tests omitted. |
-| design-taste-frontend | [Leonxlnx taste-skill](https://github.com/Leonxlnx/taste-skill/tree/12af471f627f866411b4bd785b19646d3672784c/skills/taste-skill) | [MIT](skills/taste-skill/LICENSE), Copyright (c) 2026 Leonxlnx | Complete skill directory, including libraries, helpers, references, assets and evaluation prompts. |
+| frontend-design | [Anthropic skills](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design) | [Apache-2.0](skills/frontend-design/LICENSE.txt) | SKILL.md with bundle task-policy adaptation; license unchanged. |
+| ui-ux-pro-max | [NextLevelBuilder](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/10228aa6ab781b803a3f3fe9e47c19344376d728/.claude/skills/ui-ux-pro-max) | [MIT](skills/ui-ux-pro-max/LICENSE), Copyright (c) 2024 NextLevelBuilder | Skill, Python runtime scripts, local datasets and references. Repository-dependent upstream tests omitted. |
+| design-taste-frontend | [Leonxlnx taste-skill](https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill) | [MIT](skills/taste-skill/LICENSE), Copyright (c) 2026 Leonxlnx | Current website runtime in site/, plus the v2 runtime for app screens and existing designs. |
 
 Local adaptation on 2026-11-03: UI/UX Pro Max's SKILL.md replaces Claude-specific script roots with a documented absolute-path placeholder, clarifies existing-project defaults and replaces a missing README pointer with interpreter fallback guidance. Python runtime code and datasets are unchanged. Repository-level MIT license files were copied alongside the two MIT skills. Bundle routing and installation documentation are maintained separately from upstream content.
 
 Third-party image/font URLs and reference-site names in the datasets are references, not copied media or an endorsement. Their inclusion does not transfer rights to external assets. Anthropic repository tools such as FFmpeg and imageio are not included in this frontend-design-only package.
+
+The Taste 2.5.1 website runtime includes media and icon examples alongside upstream asset catalogs and credit files under `skills/taste-skill/site/`. Follow each asset's source and attribution terms when reusing it. The root v2 helpers and libraries come from [the earlier revision](https://github.com/Leonxlnx/taste-skill/tree/12af471f627f866411b4bd785b19646d3672784c/skills/taste-skill).
 # Sources added in 0.4.0
 
-- **Ponytail**, Dietrich Gebert: [upstream](https://github.com/DietrichGebert/ponytail), commit `96608e078b2d5ea607c5c3b8b5a54d1c1fba6846`, core `skills/ponytail`, [MIT license](skills/ponytail/LICENSE). Added a scoped activation/workflow note; upstream license copied into the standalone folder.
-- **Caveman**, Julius Brussee: [upstream](https://github.com/JuliusBrussee/caveman), commit `2e068f735253cce28256744804785f01887d9646`, core `skills/caveman`, [Apache-2.0 license](skills/caveman/LICENSE). Added a compatibility note and clarified unavailable ultra/wenyan companion skills. No proxy, hooks or other repository tooling included. The current upstream repository uses Apache-2.0; an older MIT license file is not substituted for it. Names do not imply endorsement.
-- **UI Taste by Uizze**: complete 26-file hosted snapshot from [official distribution](https://uizze.sh/.well-known/skills/ui-taste/SKILL.md), retrieved 2026-11-04, manifest version `uizze-design-v14`. The original 0.4.0 snapshot was unmodified; 0.5.1 adds a task-policy adapter to SKILL.md. [License](skills/ui-taste/LICENSE), [NOTICE](skills/ui-taste/NOTICE), [upstream modifications](skills/ui-taste/MODIFICATIONS.md) and [source manifest](skills/ui-taste/MANIFEST.json) are retained, including Apache-2.0/MIT notices for Impeccable, Platform Design Skills and Appllama. Exact snapshot and file hashes are in the lock; the design-stack Git commit is not misrepresented as the hosted package revision.
+- **Ponytail**, Dietrich Gebert: [upstream](https://github.com/DietrichGebert/ponytail), commit `ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10`, core `skills/ponytail`, [MIT license](skills/ponytail/LICENSE). Added a scoped activation/workflow note; upstream license copied into the standalone folder.
+- **Caveman**, Julius Brussee: [upstream](https://github.com/JuliusBrussee/caveman), commit `c1b12c1771c2314a7f2ea0ec7d503f50e323f6c4`, core `skills/caveman`, [Apache-2.0 license](skills/caveman/LICENSE). Added a compatibility note and clarified unavailable ultra/wenyan companion skills. No proxy, hooks or other repository tooling included. The current upstream repository uses Apache-2.0; an older MIT license file is not substituted for it. Names do not imply endorsement.
+- **UI Taste by Uizze**: complete 26-file hosted snapshot from [official distribution](https://uizze.sh/.well-known/skills/ui-taste/SKILL.md), refreshed 2026-12-07, manifest version `uizze-design-v14`. The original 0.4.0 snapshot was unmodified; 0.5.1 adds a task-policy adapter to SKILL.md. [License](skills/ui-taste/LICENSE), [NOTICE](skills/ui-taste/NOTICE), [upstream modifications](skills/ui-taste/MODIFICATIONS.md) and [source manifest](skills/ui-taste/MANIFEST.json) are retained, including Apache-2.0/MIT notices for Impeccable, Platform Design Skills and Appllama. Exact snapshot and file hashes are in the lock; the design-stack Git commit is not misrepresented as the hosted package revision.
 
 The lock schema v2 accepts either a Git revision or a hosted content snapshot. Linked external images, paid materials and MCP services are not redistributed or licensed by this bundle.
 
@@ -28,7 +30,7 @@ Caveman also retains its [NOTICE](skills/caveman/NOTICE), historical [LICENSE-MI
 
 The four UI entry points now link to one shared task policy for scope, accepted design and focused fixes. Taste's original body is preserved in `skills/taste-skill/references/full-workflow.md`, behind a compact entry; resource paths there remain relative to the skill root. Runtime scripts, datasets and licenses are unchanged.
 
-Uizze's `CHECKSUMS.sha256` and `MANIFEST.json` are retained as upstream provenance, not checksums of the locally adapted entry. The lock records its original `SKILL.md` hash in `upstream_sha256` and hashes every distributed file in `sha256`. Its `snapshot_sha256` describes the adapted distribution; `upstream_snapshot_sha256` preserves the prior hosted snapshot aggregate. Tests verify unchanged files against upstream checksums and adapted files against the lock.
+Uizze's `CHECKSUMS.sha256` and `MANIFEST.json` are retained as upstream provenance, not checksums of the locally adapted entry and linked-install verifier. The lock records the original entry and verifier hashes in `upstream_sha256` and hashes every distributed file in `sha256`. Its `snapshot_sha256` describes the adapted distribution; `upstream_snapshot_sha256` identifies the unadapted hosted files, including the published checksums. Tests verify unchanged files against upstream checksums and adapted files against the lock.
 
 # Superpowers added in 0.6.0
 
@@ -41,14 +43,14 @@ For Superpowers, `upstream_sha256` hashes the original Git blobs at the pinned r
 ## Diagram Design
 
 - Source: https://github.com/cathrynlavery/diagram-design
-- Revision: `6a7f19fcc132b39b126bea90167679b46b14bcc4`; source directory `skills/diagram-design`, plus the repository geometry verifier.
+- Revision: `bba73a8115d619bf7b48256b1bf81d5351f26463`; source directory `skills/diagram-design`, including its standalone geometry verifier.
 - License: MIT; original notice is included in `skills/diagram-design/LICENSE`.
-- Adaptations: compact DevFlow entry, upstream body retained as `GUIDE.md`, project-local styling and host capability rules, geometry helper relocation and corrected local assets root. See the component `NOTICE` and lock record.
+- Adaptations: compact DevFlow entry, upstream body retained as `GUIDE.md`, project-local styling and host capability rules, upstream geometry helper at its portable skill-relative path. See the component `NOTICE` and lock record.
 - Upstream Git-blob SHA-256 and distributed SHA-256 are distinct; the project's customized documentation style is not substituted for the upstream default.
 
 ## Open Code Review
 
-Source: https://github.com/alibaba/open-code-review at `04deca6721ec4fe2f74a6a0eb069d2a01b3d31cb`. Apache-2.0 license retained. Both upstream skill guides are preserved as references behind one adapted entry. The executable, providers, extensions and CI examples are not included. See the component NOTICE and provenance lock.
+Source: https://github.com/alibaba/open-code-review at `22cfc246eec3436e19716c3f2af8a3d7a4bbbf38`. Apache-2.0 license retained. Both upstream skill guides are preserved as references behind one adapted entry. The optional Python PR helper runs with an external OCR CLI and configured provider. The executable, providers, extensions and CI examples are not included. See the component NOTICE and provenance lock.
 
 ## Security Audit
 
